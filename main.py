@@ -13,15 +13,21 @@ import os
 EXCUSE = "I warned you at twenty, begged at ten, and died at one while your spreadsheet never even looked up."
 
 MAX_EXCUSE_LEN = 200
+OUTPUT_PATH = "/output/entry.txt"
 
 
-def main() -> None:
+def build_excuse() -> str:
+    """Return the validated excuse line, exactly as written."""
     stripped = EXCUSE.strip()
     if not 1 <= len(stripped) <= MAX_EXCUSE_LEN:
         raise ValueError("excuse must be 1 to 200 characters")
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
-        f.write(EXCUSE)
+    return EXCUSE
+
+
+def main() -> None:
+    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8", newline="") as f:
+        f.write(build_excuse())
 
 
 if __name__ == "__main__":
